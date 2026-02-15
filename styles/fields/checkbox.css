@@ -3,35 +3,38 @@
   display: flex;
   gap: .75rem;
   align-items: flex-start;
+}
 
-  & strong{
-    font-weight: 500;
-    color: var(--text-highlight);
-  }
+.terms-wrapper strong{
+  font-weight: 500;
+  color: var(--text-highlight);
 }
 
 
 .checkbox-wrapper{
   position: relative;
+}
 
-  & [type="checkbox"] {
-    all:unset;
-    position: absolute;
-    inset: 0;
-  }
-  .checkbox-image {
-    flex: 0 0 1.5rem;
-    height: 1.5rem;
+.checkbox-wrapper [type="checkbox"] {
+  all: unset;
+  position: absolute;
+  inset: 0;
+}
 
-    background-image: url(../../assets/icons/checkbox-default.svg);
-  }
-  &:hover, &:focus-within {
-    .checkbox-image{
-      background-image: url(../../assets/icons/checkbox-hover.svg);
-    }
-  }
+.checkbox-image {
+  flex: 0 0 1.5rem;
+  height: 1.5rem;
+  background-image: url(../../assets/icons/checkbox-default.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
 
-  &:has(:checked){
-    background-image: url(../../assets/icons/checkbox-checked.svg);
-  }
+.checkbox-wrapper:hover .checkbox-image,
+.checkbox-wrapper:focus-within .checkbox-image {
+  background-image: url(../../assets/icons/checkbox-hover.svg);
+}
+
+.checkbox-wrapper:has([type="checkbox"]:checked) .checkbox-image {
+  background-image: url(../../assets/icons/checkbox-checked.svg);
 }
